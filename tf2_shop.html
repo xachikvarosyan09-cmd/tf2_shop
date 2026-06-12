@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TF2Keys - Мгновенный обмен ключей Team Fortress 2</title>
+    <style>
+        :root {
+            --bg-color: #1b2838;
+            --container-bg: #171a21;
+            --input-bg: #25282e;
+            --border-color: #3b3b3b;
+            --accent-color: #ed8104; 
+            --accent-hover: #f7941d;
+            --text-color: #ffffff;
+            --text-muted: #84919e;
+            --success-color: #4caf50;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+        }
+
+        .container {
+            background-color: var(--container-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0px 10px 30px rgba(237, 129, 4, 0.15);
+            box-sizing: border-box;
+        }
+
+        .header-logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 5px 0;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(237, 129, 4, 0.3);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .steam-auth-section {
+            background-color: #111215;
+            border: 1px dashed var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .steam-btn {
+            background-color: #101822;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: 0.2s ease;
+            font-size: 14px;
+        }
+
+        .steam-btn:hover {
+            border-color: var(--accent-color);
+            background-color: #17202d;
+            box-shadow: 0 0 10px rgba(237, 129, 4, 0.2);
+        }
+
+        .steam-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .user-logged {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent-color);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(237, 129, 4, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 12px;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        .rate-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: -15px;
+            margin-bottom: 20px;
+            padding: 0 5px;
+        }
+
+        .security-code-box {
+            display: none;
+            background-color: #201408;
+            border: 1px solid #7c4402;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #ffb043;
+            text-align: center;
+        }
+
+        .security-code-box strong {
+            font-size: 16px;
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .total-price {
+            background-color: #101318;
+            padding: 18px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .total-price span {
+            color: var(--accent-color);
+            font-size: 22px;
+        }
+
+        .action-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            border: none;
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .action-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .notification {
+            display: none;
+            background-color: #1f3520;
+            border: 1px solid var(--success-color);
+            color: #a5d6a7;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-logo">
+            <h1>TF2KEYS.MARKET</h1>
+            <p class="subtitle">Автоматический мгновенный обмен ключей</p>
+        </div>
+
+        <div class="steam-auth-section">
+            <a href="#" id="steam-login-btn" class="steam-btn">
+                <img class="steam-icon" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam">
+                Войти через Steam
+            </a>
+            <div id="steam-user-status" class="user-logged">
+                <img class="steam-icon" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam">
+                Авторизован: GGDoner (SteamID: 76561198...)
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button id="tab-buy" class="tab-btn active" onclick="switchTab('buy')">Я покупаю ключи</button>
+            <button id="tab-sell" class="tab-btn" onclick="switchTab('sell')">Я продаю ключи</button>
+        </div>
+
+        <form id="trade-form" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="amount">Количество ключей (шт.)</label>
+                <input type="number" id="amount" value="10" min="1" max="1000" oninput="calculatePrice()">
+            </div>
+
+            <div class="rate-info">
+                <span>Текущий курс: <strong id="current-rate">185</strong> ₽/шт.</span>
+                <span>В наличии: <strong id="bot-stock">3,410 шт.</strong></span>
+            </div>
+
+            <div class="form-group">
+                <label id="payment-label" for="payment">Способ оплаты</label>
+                <select id="payment">
+                    <option value="sbp">Система быстрых платежей (СБП)</option>
+                    <option value="crypto">Криптовалюта (Cryptomus USDT)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="input-dynamic-group">
+                <label id="dynamic-label" for="dynamic-input">Ваша Trade-ссылка в Steam</label>
+                <input type="text" id="dynamic-input" placeholder="https://steamcommunity.com/tradeoffer/new/..." required>
+            </div>
+
+            <div class="security-code-box" id="security-box">
+                🛡️ Секретный код защиты от подмены трейда:
+                <strong id="security-code">#4589</strong>
+                <span style="font-size: 11px; opacity: 0.8;">Убедитесь, что бот в Steam прислал этот же код в сообщении к обмену!</span>
+            </div>
+
+            <div class="total-price">
+                <span id="price-text">К оплате:</span> <span id="price-val">1 850</span> ₽
+            </div>
+
+            <button type="submit" id="submit-btn" class="action-btn">Перейти к оплате</button>
+        </form>
+
+        <div id="notify-box" class="notification"></div>
+    </div>
+
+    <script>
+        let rateBuy = 185;  
+        let rateSell = 168; 
+        let currentMode = 'buy'; 
+        let isAuthorized = false;
+
+        const amountInput = document.getElementById('amount');
+        const priceVal = document.getElementById('price-val');
+        const priceText = document.getElementById('price-text');
+        const currentRateEl = document.getElementById('current-rate');
+        const paymentLabel = document.getElementById('payment-label');
+        const dynamicLabel = document.getElementById('dynamic-label');
+        const dynamicInput = document.getElementById('dynamic-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const securityBox = document.getElementById('security-box');
+        const securityCodeEl = document.getElementById('security-code');
+        const notifyBox = document.getElementById('notify-box');
+        
+        document.getElementById('steam-login-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            isAuthorized = true;
+            document.getElementById('steam-login-btn').style.display = 'none';
+            document.getElementById('steam-user-status').style.display = 'flex';
+            showNotification("Успешная авторизация через Steam OpenID!");
+        });
+
+        function switchTab(mode) {
+            currentMode = mode;
+            document.getElementById('tab-buy').classList.remove('active');
+            document.getElementById('tab-sell').classList.remove('active');
+            securityBox.style.display = 'none';
+            notifyBox.style.display = 'none';
+
+            if (mode === 'buy') {
+                document.getElementById('tab-buy').classList.add('active');
+                currentRateEl.innerText = rateBuy;
+                priceText.innerText = "К оплате:";
+                paymentLabel.innerText = "Способ оплаты";
+                dynamicLabel.innerText = "Ваша Trade-ссылка в Steam";
+                dynamicInput.placeholder = "https://steamcommunity.com/tradeoffer/new/...";
+                dynamicInput.value = "";
+                submitBtn.innerText = "Перейти к оплате";
+            } else {
+                document.getElementById('tab-sell').classList.add('active');
+                currentRateEl.innerText = rateSell;
+                priceText.innerText = "Вы получите:";
+                paymentLabel.innerText = "Куда перевести деньги?";
+                dynamicLabel.innerText = "Ваши реквизиты (Номер телефона СБП или Крипто-адрес)";
+                dynamicInput.placeholder = "+374... (СБП) или Адрес USDT-кошелька";
+                dynamicInput.value = "";
+                submitBtn.innerText = "Получить ссылку на обмен";
+            }
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const amount = parseInt(amountInput.value) || 0;
+            const rate = (currentMode === 'buy') ? rateBuy : rateSell;
+            const total = amount * rate;
+            priceVal.innerText = total.toLocaleString('ru-RU');
+        }
+
+        function generateSecurityCode() {
+            return '#' + Math.floor(1000 + Math.random() * 9000);
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            if (!isAuthorized) {
+                showNotification("❌ Сначала авторизуйтесь через Steam в шапке сайта!");
+                return;
+            }
+
+            const amount = parseInt(amountInput.value) || 0;
+            if (amount < 1) {
+                showNotification("❌ Укажите корректное количество ключей!");
+                return;
+            }
+
+            const inputValue = dynamicInput.value.trim();
+            if (inputValue === "") {
+                showNotification("❌ Пожалуйста, заполните необходимые реквизиты/ссылку!");
+                return;
+            }
+
+            const code = generateSecurityCode();
+            securityCodeEl.innerText = code;
+            securityBox.style.display = 'block';
+
+            if (currentMode === 'buy') {
+                showNotification(`⏳ Создание счета... Оплатите его через выбранную систему. Ваш секретный код сделки в Steam будет: ${code}`);
+            } else {
+                showNotification(`⏳ Бот генерирует обмен... Ссылка на трейд отправлена на ваш Steam. Секретный код обмена: ${code}`);
+            }
+        }
+
+        function showNotification(text) {
+            notifyBox.innerText = text;
+            notifyBox.style.display = 'block';
+            notifyBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        calculatePrice();
+    </script>
+</body>
+</html>
